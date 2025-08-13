@@ -23,6 +23,7 @@ API_KEY = os.getenv("HF_API_KEY")
 if not API_KEY:
     print("Error: HF_API_KEY is not set in environment variables.")
     sys.exit(1)
+    
 
 client = InferenceClient(provider="nscale", api_key=API_KEY)
 
