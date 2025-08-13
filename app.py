@@ -9,6 +9,8 @@ from huggingface_hub import InferenceClient
 import gradio as gr
 import tempfile
 import shutil
+from dotenv import load_dotenv 
+load_dotenv()
 
 CHUNK_SIZE = 400
 CHUNK_OVERLAP = 50
@@ -17,12 +19,12 @@ EMBEDDING_MODEL = "all-MiniLM-L6-v2"
 LLM_MODEL = "meta-llama/Llama-3.1-8B-Instruct"
 OUTPUT_PDF = "output_answer.pdf"
 
-try:
-    HF_API_TOKEN = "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"
-except KeyError:
+API_KEY = os.getenv("HF_API_KEY")
+if not API_KEY:
+    print("Error: HF_API_KEY is not set in environment variables.")
     sys.exit(1)
 
-client = InferenceClient(provider="nscale", api_key=HF_API_TOKEN)
+client = InferenceClient(provider="nscale", api_key=API_KEY)
 
 def run_rag_from_pdf(pdf_path, question):
     if not os.path.exists(pdf_path):
